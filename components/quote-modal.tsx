@@ -2,35 +2,25 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 
-const STORAGE_KEY = "courts-padel-quote-modal-seen";
 
 export default function QuoteModal({ children }: { children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pathname = usePathname();
   const t = useTranslations("quoteModal");
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const dialog = dialogRef.current;
-      if (!dialog || dialog.open) return;
+  const timer = window.setTimeout(() => {
+    const dialog = dialogRef.current;
 
-      try {
-        if (window.localStorage.getItem(STORAGE_KEY)) return;
-      } catch {
-        // The dialog can still open when storage is blocked.
-      }
+    if (!dialog || dialog.open) return;
 
-      dialog.showModal();
+    dialog.showModal();
+  }, 1000);
 
-      try {
-        window.localStorage.setItem(STORAGE_KEY, "1");
-      } catch {
-        // Storage is optional.
-      }
-    }, 1000);
-
-    return () => window.clearTimeout(timer);
-  }, []);
+  return () => window.clearTimeout(timer);
+}, [pathname]);
 
   return (
     <dialog

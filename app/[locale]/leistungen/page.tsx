@@ -12,7 +12,7 @@ const services = [
   {
     id: "montage",
     key: "installation",
-    image: "/images/montage.png",
+    image: "/images/montage-2.jpeg",
     icon: "/icons/icon 2.svg",
   },  
   {

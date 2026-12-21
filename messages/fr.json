@@ -1,4 +1,14 @@
 {
+  "navbar": {
+  "home": "Accueil",
+  "services": "Services",
+  "projects": "Projets",
+  "about": "À propos",
+  "contact": "Contact",
+  "requestQuote": "DEMANDER UN DEVIS",
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu"
+},
   "hero": {
     "imageAlt": "Terrains de padel au coucher du soleil",
     "eyebrow": "TERRAINS DE PADEL SUR MESURE",

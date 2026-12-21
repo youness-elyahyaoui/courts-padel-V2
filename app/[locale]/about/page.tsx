@@ -157,7 +157,7 @@ export default async function AboutPage({ params }: Props) {
 
           <div className="relative aspect-[16/9] overflow-hidden rounded-sm">
             <Image
-              src="/images/about/planning.png"
+              src="/images/about/planning-2.jpeg"
               alt={t("approach.imageAlt")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

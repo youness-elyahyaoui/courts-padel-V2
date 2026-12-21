@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Link, useRouter } from "../i18n/navigation";
 import LanguageSwitcher from "./language-switcher";
+import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   ChevronDown,
@@ -19,6 +20,8 @@ type Props = {
 };
 
 export default function Navbar({ locale }: Props) {
+  const t = useTranslations("navbar");
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
 
@@ -29,12 +32,12 @@ export default function Navbar({ locale }: Props) {
     pathname.replace(/^\/(de|en|fr|es)(?=\/|$)/, "") || "/";
 
   const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "Leistungen", href: "/leistungen" },
-    { label: "Projekte", href: "/projects" },
-    { label: "Über uns", href: "/about" },
-    { label: "Kontakt", href: "/contact" },
-  ] as const;
+  { label: t("home"), href: "/" },
+  { label: t("services"), href: "/leistungen" },
+  { label: t("projects"), href: "/projects" },
+  { label: t("about"), href: "/about" },
+  { label: t("contact"), href: "/contact" },
+] as const;
 
   const isActive = (href: string) => {
     if (href === "/") return pathWithoutLocale === "/";
@@ -114,7 +117,7 @@ export default function Navbar({ locale }: Props) {
             href="/contact?type=project"
             className="hidden h-[42px] items-center justify-center gap-3 whitespace-nowrap rounded-[4px] bg-[#F50087] px-5 text-[11px] font-semibold tracking-[0.15px] text-white shadow-[0_3px_8px_rgba(245,0,135,0.15)] transition-all duration-200 hover:bg-[#D90078] hover:shadow-[0_5px_14px_rgba(245,0,135,0.25)] md:inline-flex"
           >
-            ANGEBOT ANFORDERN
+            {t("requestQuote")}
             <ArrowRight size={16} strokeWidth={1.8} />
           </Link>
 
@@ -122,7 +125,7 @@ export default function Navbar({ locale }: Props) {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             className="flex h-10 w-10 items-center justify-center text-[#071426] lg:hidden"

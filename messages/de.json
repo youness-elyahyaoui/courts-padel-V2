@@ -1,4 +1,14 @@
 {
+  "navbar": {
+  "home": "Home",
+  "services": "Leistungen",
+  "projects": "Projekte",
+  "about": "Über uns",
+  "contact": "Kontakt",
+  "requestQuote": "ANGEBOT ANFORDERN",
+  "openMenu": "Menü öffnen",
+  "closeMenu": "Menü schließen"
+},
   "hero": {
     "imageAlt": "Padelanlagen bei Sonnenuntergang",
     "eyebrow": "PADELANLAGEN NACH MASS",

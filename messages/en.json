@@ -1,4 +1,14 @@
 {
+  "navbar": {
+  "home": "Home",
+  "services": "Services",
+  "projects": "Projects",
+  "about": "About us",
+  "contact": "Contact",
+  "requestQuote": "REQUEST A QUOTE",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu"
+},
   "hero": {
     "imageAlt": "Padel courts at sunset",
     "eyebrow": "TAILOR-MADE PADEL COURTS",

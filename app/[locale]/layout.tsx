@@ -50,11 +50,12 @@ export default async function LocaleLayout({
         {children}
         <Footer locale={locale} />
         <WhatsAppButton />
-
+        
         <QuoteModal>
-          <Suspense fallback={null}>
+          {/* <Suspense fallback={null}>
             <ContactForm />
-          </Suspense>
+          </Suspense> */}
+          <p>TEST FORM</p>
         </QuoteModal>
       </NextIntlClientProvider>
     </body>

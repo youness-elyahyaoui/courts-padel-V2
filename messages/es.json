@@ -1,4 +1,14 @@
 {
+  "navbar": {
+  "home": "Inicio",
+  "services": "Servicios",
+  "projects": "Proyectos",
+  "about": "Sobre nosotros",
+  "contact": "Contacto",
+  "requestQuote": "SOLICITAR PRESUPUESTO",
+  "openMenu": "Abrir menú",
+  "closeMenu": "Cerrar menú"
+},
   "hero": {
     "imageAlt": "Pistas de pádel al atardecer",
     "eyebrow": "PISTAS DE PÁDEL A MEDIDA",
