@@ -26,15 +26,15 @@ const values = [
 const projectImages = [
   {
     key: "indoor",
-    src: "/images/about/project-indoor.png",
+    src: "/images/hero-leistungen-2.jpeg",
   },
   {
     key: "outdoor",
-    src: "/images/about/project-outdoor.png",
+    src: "/images/about/hero-about.jpeg",
   },
   {
     key: "aerial",
-    src: "/images/about/project-aerial.png",
+    src: "/projects/projet-06/02.webp",
   },
 ] as const;
 
@@ -58,7 +58,7 @@ export default async function AboutPage({ params }: Props) {
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-[#071426]">
         <Image
-          src="/images/about/hero.png"
+          src="/images/about/hero-about.jpeg"
           alt={t("hero.imageAlt")}
           fill
           priority
@@ -106,7 +106,7 @@ export default async function AboutPage({ params }: Props) {
         <div className="grid items-center gap-7 lg:grid-cols-2 lg:gap-12">
           <div className="relative aspect-[16/9] overflow-hidden rounded-sm">
             <Image
-              src="/images/about/court.png"
+              src="/images/about/court-3.jpeg"
               alt={t("identity.imageAlt")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

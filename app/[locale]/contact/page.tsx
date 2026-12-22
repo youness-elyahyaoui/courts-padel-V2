@@ -20,7 +20,7 @@ import ContactForm from "@/components/contact-form";
 const contact = {
   phone: "+49 177 6907473",
   email: "info@court-padel.de",
-  city: "Monheim am Rhein",
+  city: "40789 Moheim am Rhein, Deutschland",
 };
 
 const benefits = [

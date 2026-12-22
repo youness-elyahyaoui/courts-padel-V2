@@ -49,7 +49,7 @@ export default async function LeistungenPage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         <Image
-          src="/images/hero.png"
+          src="/images/hero-leistungen.jpeg"
           alt={t("hero.imageAlt")}
           fill
           priority
