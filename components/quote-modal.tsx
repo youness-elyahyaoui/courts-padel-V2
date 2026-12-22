@@ -11,16 +11,45 @@ export default function QuoteModal({ children }: { children: ReactNode }) {
   const t = useTranslations("quoteModal");
 
   useEffect(() => {
-  const timer = window.setTimeout(() => {
-    const dialog = dialogRef.current;
+  let timer: number;
 
-    if (!dialog || dialog.open) return;
+  const openModal = () => {
+    if (sessionStorage.getItem("quoteModalShown")) return;
 
-    dialog.showModal();
-  }, 1000);
+    timer = window.setTimeout(() => {
+      const dialog = dialogRef.current;
 
-  return () => window.clearTimeout(timer);
-}, [pathname]);
+      if (!dialog || dialog.open) return;
+
+      dialog.showModal();
+
+      sessionStorage.setItem("quoteModalShown", "true");
+    }, 1000);
+  };
+
+  const handlePageHide = () => {
+    window.clearTimeout(timer);
+    sessionStorage.removeItem("quoteModalShown");
+  };
+
+  const handlePageShow = (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      openModal();
+    }
+  };
+
+  openModal();
+
+  window.addEventListener("pagehide", handlePageHide);
+  window.addEventListener("pageshow", handlePageShow);
+
+  return () => {
+    window.clearTimeout(timer);
+
+    window.removeEventListener("pagehide", handlePageHide);
+    window.removeEventListener("pageshow", handlePageShow);
+  };
+}, []);
 
   return (
     <dialog
