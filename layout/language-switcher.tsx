@@ -2,6 +2,7 @@
 
 import { useParams, usePathname } from "next/navigation";
 import { ChevronDown, Globe2 } from "lucide-react";
+import Link from "next/link";
 
 const languages = [
   { code: "de", label: "Deutsch" },
@@ -42,11 +43,12 @@ export default function LanguageSwitcher() {
         "
       >
         {languages.map((language) => (
-          <a
-            key={language.code}
-            href={`/${language.code}${
-              pathWithoutLocale === "/" ? "" : pathWithoutLocale
-            }`}
+          <Link
+  key={language.code}
+  prefetch={false}
+  href={`/${language.code}${
+    pathWithoutLocale === "/" ? "" : pathWithoutLocale
+  }`}
             className={`
               block rounded-sm px-3 py-2.5
               text-sm hover:bg-pink-50
@@ -58,7 +60,7 @@ export default function LanguageSwitcher() {
             `}
           >
             {language.label}
-          </a>
+          </Link>
         ))}
       </div>
     </details>

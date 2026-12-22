@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Link, useRouter } from "../i18n/navigation";
 import LanguageSwitcher from "./language-switcher";
 import { useTranslations } from "next-intl";
+
 import {
   ArrowRight,
   ChevronDown,
@@ -46,14 +47,16 @@ export default function Navbar({ locale }: Props) {
   };
 
   const changeLanguage = (lang: string) => {
-    setLanguageOpen(false);
-    setMenuOpen(false);
+  setLanguageOpen(false);
+  setMenuOpen(false);
 
-    const destination =
-      `/${lang}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
+  if (lang === locale) return;
 
-    window.location.assign(destination);
-  };
+  const destination =
+    `/${lang}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
+
+  router.push(destination);
+};
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#ECEEF2] bg-white shadow-[0_2px_14px_rgba(0,0,0,0.035)]">
